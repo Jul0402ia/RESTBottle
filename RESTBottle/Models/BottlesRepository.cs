@@ -16,10 +16,40 @@
         // Giver mindre frihed ift. List<>.
         // Man starter med at oprette en liste og så kan man bruge IEnumerable til at returnere den.
         // Returnerer alle flasker i copyliste, så den originale liste ikke kan ændres udefra.
-        public IEnumerable<Bottle> GetAll()
+
+        //(filtrering + sortering)
+        // Get kan kaldes med eller uden parameter.
+        // Hvis den kaldes uden parameter, returneres alle flasker.
+        // Hvis den kaldes med en parameter, returneres kun de flasker,
+        // der har et volumen større end eller lig med det angivne volumen.
+        public IEnumerable<Bottle> Get(int? valumeAtLeast = null, string? discriptionStartsWith = null, string? sortOrder = null)
         {
-            return new List<Bottle>(bottles);
+            IEnumerable<Bottle> result = new List<Bottle>(bottles);
+            if (valumeAtLeast != null)
+            {
+                result = result.Where(b => b.Volume >= valumeAtLeast);
+            }
+            if (discriptionStartsWith != null)
+            {
+                result = result.Where(b => b.Description != null && b.Description.StartsWith(discriptionStartsWith));
+            
+            if (sortOrder != null)
+            {
+                switch(sortOrder)
+                {
+                  case "volume":
+                  case "volumeAsc":
+                      return bottles.OrderBy(b => b.Volume);
+                  case "volumeDesc":
+                      return bottles.OrderByDescending(b => b.Volume);
+                  case "description":
+                      return bottles.OrderBy(b => b.Description);
+                }
+            }
         }
+            return result;
+
+    }
         // Add bottle til listen og sætter Id
         public Bottle Add(Bottle bottle)
         {

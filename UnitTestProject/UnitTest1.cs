@@ -10,7 +10,7 @@ namespace UnitTestProject
         public void Constructor_SeedsThreeBottles()
         {
             BottlesRepository repo = new BottlesRepository();
-            var all = repo.GetAll();
+            var all = repo.Get(sortOrder: "descreption");
             Assert.Equal(3, all.Count());
         }
 
@@ -23,7 +23,7 @@ namespace UnitTestProject
 
             Assert.True(added.Id > 0);
             Assert.Equal(added, repo.GetById(added.Id));
-            Assert.Contains(repo.GetAll(), b => b.Id == added.Id && b.Description == "Test");
+            Assert.Contains(repo.Get(), b => b.Id == added.Id && b.Description == "Test");
         }
 
         [Fact]
@@ -38,14 +38,14 @@ namespace UnitTestProject
         {
             var repo = new BottlesRepository();
             var added = repo.Add(new Bottle { Volume = 200, Description = "ToRemove" });
-            var countBefore = repo.GetAll().Count();
+            var countBefore = repo.Get().Count();
 
             var removed = repo.Remove(added.Id);
 
             Assert.NotNull(removed);
             Assert.Equal(added.Id, removed!.Id);
             Assert.Null(repo.GetById(added.Id));
-            Assert.Equal(countBefore - 1, repo.GetAll().Count());
+            Assert.Equal(countBefore - 1, repo.Get().Count());
         }
 
         [Fact]
